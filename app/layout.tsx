@@ -15,7 +15,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={``}
+        className={`bg-[#e3eeeb59]`}
       >
         {children}
       </body>

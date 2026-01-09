@@ -1,9 +1,19 @@
-import React from 'react'
+import InsightsBox from '@/components/InsightsBox'
+import Overview from '@/components/Overview'
+import TopNav from '@/components/TopNav'
 
 const EcosystemPage = () => {
   return (
-    <div>
-      This is it!!1
+    <div className=''>
+      <TopNav />
+
+      <main className="space-y-14">
+
+      <InsightsBox />
+
+      <Overview />
+
+      </main>
     </div>
   )
 }
