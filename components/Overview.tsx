@@ -21,7 +21,7 @@ const Overview = () => {
         {/* Details container div */}
         <div className="border-l-4 border-gray-300 mb-4 p-6">
           <h2 className="font-semibold text-2xl">Details</h2>
-          <p className="text-gray-400">. Repellat impedit autem beatae esse harum cumque culpa voluptatibus </p>
+          <p className="text-gray-400">. Repellat impedit autem beatae esse harum cumque culpa voluptatibus lorem50 </p>
         </div>
       </div>
     </section>

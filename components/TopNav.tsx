@@ -3,8 +3,8 @@ import { Button } from "./ui/button"
 
 const TopNav = () => {
   return (
-    <div className="sticky inset-0">
-        <div className="container mx-auto flex flex-col py-5 my-5">
+    <div className="sticky bg-gray-50 inset-0 pt-0.5 z-50">
+        <div className="container mx-auto flex flex-col pb-5 my-5">
             <h2 className="text-gray-400 uppercase">powered by</h2>
             <div className="flex justify-between items-center">
                 <div className="font-extrabold text-3xl">

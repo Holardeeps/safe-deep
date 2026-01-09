@@ -15,7 +15,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`bg-[#e3eeeb59]`}
+        className={`bg-[#e3eeeb59] scroll-smooth`}
       >
         {children}
       </body>
