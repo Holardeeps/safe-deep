@@ -1,20 +1,17 @@
-import InsightsBox from '@/components/InsightsBox'
-import Overview from '@/components/Overview'
 import TopNav from '@/components/TopNav'
-import Vulnerabilities from '@/components/Vulnerabilities'
+import InsightsBox from '@/components/InsightsBox'
+import Hub from '@/components/Hub'
 
 const EcosystemPage = () => {
   return (
     <div className=''>
       <TopNav />
 
-      <main className="space-y-14 mt-8">
+      <main className="space-y-6 mt-8">
 
       <InsightsBox />
 
-      {/* <Overview /> */}
-      <Vulnerabilities />
-
+      <Hub />
       </main>
     </div>
   )

@@ -1,6 +1,6 @@
 import { getRiskBadge, TruncateText } from '@/lib/utils'
-import React from 'react'
 import { Badge } from './ui/badge'
+import { ArrowUpCircleIcon, CircleArrowDown, CircleDashed, CircleSlash, TrafficCone } from 'lucide-react'
 
 const Vulnerabilities = () => {
 
@@ -70,10 +70,10 @@ const Vulnerabilities = () => {
     <section className="container mx-auto bg-white mb-8">
 
       {/* Table header */}
-      <div className="w-full grid grid-cols-12 border-b border-border">
-        <div className="col-span-3 p-4">Vulnerabilty ID </div>
-        <div className="col-span-4 p-4">Summary</div>
-        <div className="col-span-1 p-4">Risk</div>
+      <div className="w-full grid grid-cols-16 border-b border-border text-lg text-gray-400">
+        <div className="col-span-4 p-4">Vulnerabilty ID </div>
+        <div className="col-span-6 p-4">Summary</div>
+        <div className="col-span-2 p-4">Risk</div>
         <div className="col-span-2 p-4">Published</div>
         <div className="col-span-2 p-4">Modified</div>
       </div>
@@ -82,11 +82,12 @@ const Vulnerabilities = () => {
       <div className="divide-y divide-border">
           {
             vulnerables.map(({ id, summary, risk, published, modified }, ind) => (
-              <div key={ind} className="w-full grid grid-cols-12 border-b border-border transition-colors">
-                <div className="col-span-3 p-4">{id}</div>
-                <div className="col-span-4 p-4">{TruncateText(summary, 55)}</div>
-                <div className="col-span-1 p-4">
-                  <Badge className={`${getRiskBadge(risk)} font-medium p-2`}>
+              <div key={ind} className="w-full grid grid-cols-16 border-b border-border transition-colors">
+                <div className="col-span-4 p-4">{id}</div>
+                <div className="col-span-6 p-4">{TruncateText(summary, 45)}</div>
+                <div className="col-span-2 p-2">
+                  <Badge className={`${getRiskBadge(risk)} font-medium py-2 px-4 text-sm rounded-lg`}>
+                    {risk === 'High' ? <ArrowUpCircleIcon /> : risk === "Medium" ? <CircleSlash /> : risk === "Critical" ? <TrafficCone /> : risk === "Low" ? <CircleArrowDown /> : <CircleDashed /> }
                     {risk}
                   </Badge>
                 </div>
