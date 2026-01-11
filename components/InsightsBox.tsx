@@ -1,59 +1,68 @@
 import React from 'react'
 import InsightCard from './InsightCard'
 import { GitCommit } from 'lucide-react'
+import { Param } from '@/app/p/[ecosystem]/[name]/[version]/page'
+import { getPackageInsights } from '@/app/actions/getPackageInsights'
+import { getMalwareAnalysis } from '@/app/actions/getMalysis'
 
-const InsightsBox = () => {
+type InsightBoxProps = {
+    param: Param
+}
+export type constType = {
+    name: string,
+    value: string | number,
+}
 
-    type constType = {
-        name: string,
-        icon: string,
-        value: string | number,
-    }
+const InsightsBox = async ({ param }: InsightBoxProps) => {
+
+    const { ecosystem, name, version } = await param
+
+    const insights = await getPackageInsights(ecosystem, name, version)
+    const malysis = await getMalwareAnalysis(ecosystem, name, version)
+
+    // console.log()
+
+    
 
     const constants: constType[] = [
         {
             name: "Version",
-            icon: "icon",
-            value: "123453"
+            value: insights.packageVersion.version
         },
         {
             name: "Vulnerabilities",
-            icon: "danger",
-            value: "5"
+            value: insights.insight.vulnerabilities.length
         },
         {
             name: "OpenSSF Scorecard",
-            icon: "card",
-            value: "9.5/10"
+            value: Number(insights.insight.projectInsights[0].scorecard.score.toFixed(1))
         },
         {
             name: "License",
-            icon: "sense",
-            value: "APACHE-2.0"
+            value: insights.insight.licenses.licenses[0].licenseId
         },
         {
             name: "Ecosystem",
-            icon: "eco",
-            value: "Go"
+            value: insights.packageVersion.package.name
         },
     ]
 
     const details = [
         {
             title: "Analysed at: ",
-            result: "24 OCT 2025, 10:08"
+            result: malysis.report.analyzedAt
         },
         {
             title: "Source: ",
-            result: "https://pnpmjwkdj/wd/js/ejnsj/.tgz"
+            result: malysis.report.target.origin
         },
         {
             title: "SHA256: ",
-            result: "2332383488279290792jwdjhyy98ye8288209990"
+            result: malysis.report.target.sha256
         },
         {
             title: "Confidence: ",
-            result: "4983y9898b3e9y38cyo93yt83y4b"
+            result: malysis.report.inference.confidence
         },
     ]
     
@@ -63,7 +72,7 @@ const InsightsBox = () => {
         <div className="m-3">
             <div className="inline-flex items-center justify-center text-2xl">
                 <GitCommit />
-                <h2 className="m-1 font-bold">{"next@15.5.4"}</h2>
+                <h2 className="m-1 font-bold">{name} @{version}</h2>
             </div>
             
             {

@@ -1,11 +1,7 @@
-import { Home } from "lucide-react"
+import { Book, BookA, Bug, Earth, FileBadge, FileBadge2, Home, InfoIcon } from "lucide-react"
 import { Card, CardContent, CardHeader } from "./ui/card"
+import { constType } from "./InsightsBox"
 
-type constType = {
-    name: string,
-    icon: string,
-    value: string | number,
-}
 
 const InsightCard = ({ constant }: { constant: constType}) => {
   return (
@@ -13,10 +9,20 @@ const InsightCard = ({ constant }: { constant: constType}) => {
       <CardContent>
         <div className=" space-y-6">
             <div className="flex items-center gap-2">
-                <Home className={`w-7 h-7 border p-1 rounded-sm ${constant.name === 'Vulnerabilities' ? 'text-red-500' : 'text-[#148677c7]'}`} />
+              {
+                constant.name === "Version" ? <InfoIcon className="size-7 border p-1 rounded-sm text-[#148677c7]" /> : 
+                  constant.name === "Vulnerabilities" ? <Bug className="size-7 border p-1 rounded-sm text-red-500" /> : 
+                    constant.name === "License" ? <FileBadge className="size-7 border p-1 rounded-sm text-[#148677c7]" /> : 
+                      constant.name === "Ecosystem" ? <Earth className="size-7 border p-1 rounded-sm text-[#148677c7]" /> : 
+                        <BookA className="size-7 border p-1 rounded-sm text-[#148677c7]" />
+              }
                 <span className="text-lg">{constant.name}</span>
             </div>
-            <div className={`text-3xl font-semibold ${constant.name === 'OpenSSF Scorecard' && 'text-[#148677c7]'}`}>{constant.value}</div>
+            <div 
+              className={`text-3xl font-semibold ${constant.name === 'OpenSSF Scorecard' && 'text-[#148677c7]'}`}
+            >
+              {constant.value}{constant.name === "OpenSSF Scorecard" && "/10"}
+            </div>
         </div>
       </CardContent>
     </Card>

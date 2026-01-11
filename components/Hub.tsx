@@ -5,13 +5,17 @@ import Overview from './Overview';
 import Vulnerabilities from './Vulnerabilities';
 import Version from './Version';
 import License from './License';
+import { Param } from '@/app/p/[ecosystem]/[name]/[version]/page';
 
+type HubProps = {
+    param: Param
+}
 
 type ActiveTab = "overview" | "vulnerability" | "license" | "version" 
 // const ITEMS = ["overview", "vulnerability", "license", "version"] as const;
 // type ItemType = (typeof ITEMS)[number]
 
-const Hub = () => {
+const Hub = ({ param }: HubProps) => {
 
     const [activeTab, setActiveTab] = useState<ActiveTab>('overview')
     
