@@ -28,6 +28,7 @@ export async function getPackageInsights(
 
     return await res.json();
   } catch (error) {
+    // using console.warn because the fetch API would always return error
     console.warn("Using mock insights data:", error);
     return mockInsights;
   }

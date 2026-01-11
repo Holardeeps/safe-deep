@@ -9,15 +9,22 @@ import { Param } from '@/app/p/[ecosystem]/[name]/[version]/page';
 
 type HubProps = {
     param: Param
+    insights: string
+    malysis: string
 }
 
 type ActiveTab = "overview" | "vulnerability" | "license" | "version" 
 // const ITEMS = ["overview", "vulnerability", "license", "version"] as const;
 // type ItemType = (typeof ITEMS)[number]
 
-const Hub = ({ param }: HubProps) => {
+const Hub = ({ param, insights, malysis }: HubProps) => {
 
     const [activeTab, setActiveTab] = useState<ActiveTab>('overview')
+
+    const { ecosystem, name, version } = param
+
+    // console.log(insights, malysis)
+    
     
   return (
     <section className="container mx-auto space-y-4">
@@ -68,10 +75,10 @@ const Hub = ({ param }: HubProps) => {
                 activeTab === 'overview' && <Overview />
             }
             {
-                activeTab === 'vulnerability' && <Vulnerabilities />
+                activeTab === 'vulnerability' && <Vulnerabilities insights={insights}  />
             }
             {
-                activeTab === 'version' && <Version />
+                activeTab === 'version' && <Version insights={insights} />
             }
             {
                 activeTab === 'license' && <License />

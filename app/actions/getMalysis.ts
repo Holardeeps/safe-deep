@@ -28,6 +28,7 @@ export async function getMalwareAnalysis(
 
     return await res.json();
   } catch (error) {
+        // using console.warn because the fetch API would always return error
     console.warn("Using mock malysis data:", error);
     return mockMalysis;
   }

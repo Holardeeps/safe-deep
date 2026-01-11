@@ -20,7 +20,7 @@ const InsightsBox = async ({ param }: InsightBoxProps) => {
     const insights = await getPackageInsights(ecosystem, name, version)
     const malysis = await getMalwareAnalysis(ecosystem, name, version)
 
-    // console.log()
+    // console.log(ecosystem, name, version)
 
     
 
