@@ -1,36 +1,90 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SafeDep Frontend Assignment
 
-## Getting Started
+This project is a Next.js application built as part of the SafeDep Frontend assignment. It allows you to view package-related information by navigating to a dynamic route based on ecosystem, package name, and version.
 
-First, run the development server:
+---
+
+## 🚀 Getting Started
+
+Follow the steps below to run the application locally.
+
+### 1️⃣ Clone the repository
+
+```bash
+git clone <REPOSITORY_URL>
+cd <REPOSITORY_FOLDER>
+```
+
+---
+
+### 2️⃣ Install dependencies
+
+Make sure you have **Node.js (v18 or later recommended)** installed.
+
+```bash
+npm install
+```
+
+---
+
+### 3️⃣ Start the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Once the server starts, the app will be available at:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 🧭 Using the App
 
-To learn more about Next.js, take a look at the following resources:
+The application uses a **dynamic route** to display data.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### URL Format
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+http://localhost:3000/p/{ecosystem}/{name}/{version}
+```
 
-## Deploy on Vercel
+### Example
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+http://localhost:3000/p/npm/react/18.2.0
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Route Parameters
+
+| Parameter   | Description                     |
+| ----------- | ------------------------------- |
+| `ecosystem` | Package ecosystem (e.g. `npm`)  |
+| `name`      | Package name (e.g. `react`)     |
+| `version`   | Package version (e.g. `18.2.0`) |
+
+Replace the values with any valid package details you want to inspect.
+
+---
+
+## 🛠 Tech Stack
+
+- **Next.js (App Router)**
+- **TypeScript**
+- **Tailwind CSS**
+- **shadcn/ui**
+
+---
+
+## 📌 Notes
+
+- Ensure the development server is running before visiting any routes.
+- Invalid routes or unexpected errors are handled using Next.js `error.tsx` and `loading.tsx` conventions.
+
+---
+
+## 📄 License
+
+This project is provided for evaluation purposes as part of the SafeDep.
